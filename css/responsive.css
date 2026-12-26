@@ -1,131 +1,72 @@
 /* ==========================================================================
-   Responsive Breakpoints (1920px, 1440px, 1280px, 768px, 390px, 320px)
+   Responsive Breakpoints (1440px -> 390px)
    ========================================================================== */
 
-/* Large Desktop (1600px+) */
-@media (min-width: 1600px) {
-  :root {
-    --container-max: 1480px;
-  }
-}
-
-/* Laptop / Compact Desktop (<= 1280px) */
-@media (max-width: 1280px) {
-  .brand-rule {
-    display: none;
-  }
-
-  .services-layout {
-    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.55fr);
-  }
-
-  .about-layout {
-    grid-template-columns: minmax(210px, 0.85fr) minmax(200px, 0.7fr) minmax(260px, 1.15fr);
-  }
-
-  .footer-top {
-    grid-template-columns: minmax(240px, 1.25fr) auto auto auto;
-  }
-}
-
-/* Tablet & Small Laptop (<= 1024px) */
 @media (max-width: 1024px) {
-  .hero-copy {
-    max-width: min(100%, 660px);
+  .hero-role-tag {
+    display: none;
   }
 
-  .btn--hero-pill {
-    padding: 18px 36px;
-    font-size: 14px;
-  }
-
-  .hero-hud-crosshair {
-    left: 48%;
-    top: 26%;
-  }
-
-  .services-layout,
-  .nova-layout,
-  .process-layout,
-  .contact-layout {
+  .work-card--featured {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
   }
 
-  .services-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-  }
-
-  .about-content {
-    grid-column: 1 / -1;
-  }
-
-  .process-timeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.25rem;
-  }
-
-  .process-step:nth-child(2n) .process-step__connector {
-    display: none;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-  }
-
-  .footer-brand-wrap {
-    grid-column: 1 / -1;
-  }
-
-  .footer-utility-col {
-    grid-column: 1 / -1;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .contact-right {
-    padding-right: 0;
-  }
-
-  .contact-glass-accent {
-    opacity: 0.25;
+  .work-card--featured .work-card__media {
+    aspect-ratio: 16 / 10;
+    min-height: 240px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-dark);
   }
 }
 
-/* Tablet Compact Header (<= 920px) */
-@media (max-width: 920px) {
-  .brand-divider,
-  .brand-descriptor {
-    display: none;
+@media (max-width: 899px) {
+  .hero-glass {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
   }
 
-  .hero-hud-crosshair {
-    display: none;
+  .hero-watermark {
+    font-size: 9.5rem;
+    right: 4%;
+    top: 38%;
+    opacity: 0.55;
   }
 
-  .site-nav {
-    gap: 1.35rem;
+  .hero-subject-layer img {
+    object-fit: cover;
+    object-position: center bottom;
   }
 
-  .nav-links {
-    gap: 1.25rem;
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(234, 243, 251, 0.96) 0%,
+      rgba(234, 243, 251, 0.86) 36%,
+      rgba(220, 234, 247, 0.25) 62%,
+      rgba(220, 234, 247, 0.1) 100%
+    );
+  }
+
+  .hero-content {
+    align-items: flex-start;
+    padding-top: var(--space-4);
+    padding-bottom: 18rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .portrait-frame {
+    max-width: 290px;
   }
 }
 
-/* Tablet Portrait & Large Mobile (<= 768px) */
 @media (max-width: 768px) {
-  :root {
-    --header-height: 70px;
-  }
-
-  .site-nav {
+  .site-nav,
+  .header-actions {
     display: none;
   }
 
@@ -133,172 +74,42 @@
     display: inline-flex;
   }
 
-  .hero,
-  .hero-content-layer {
-    min-height: auto;
+  .section {
+    padding-block: var(--space-8);
   }
 
-  .hero-content-layer {
-    padding-top: 108px;
-    padding-bottom: 120px;
-  }
-
-  .hero-copy {
-    max-width: 100%;
-  }
-
-  .hero-hud-slashes,
-  .hero-hud-stack,
-  .hero-hud-dots,
-  .hero-decor-vectors {
-    display: none;
-  }
-
-  .scroll-down-btn {
-    width: 54px;
-    height: 54px;
-    bottom: 20px;
-  }
-
-  .scroll-down-btn svg {
-    animation: none;
-  }
-
-  .hero-location-badge {
-    position: static;
-    margin-top: 2.25rem;
-  }
-
-  .hero-content-layer {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .services-grid {
+  .work-grid,
+  .services-grid,
+  .modal-specs {
     grid-template-columns: 1fr;
   }
 
-  .service-card {
-    min-height: 190px;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .about-portrait-backdrop {
-    width: min(100%, 260px);
-  }
-
-  .about-skills {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .about-arrow-decor {
-    display: none;
-  }
-
-  .modal-grid {
-    grid-template-columns: 1fr;
+  .contact-sheet {
+    padding: var(--space-4);
   }
 }
 
-/* Touch Devices — Hide floating hover badge so it never overlaps preview */
-@media (hover: none) {
-  .nova-cursor-badge {
-    display: none;
-  }
-}
-
-/* Small Mobile (<= 480px, targeting 390px and 320px cleanly) */
 @media (max-width: 480px) {
-  .hero-headline {
-    font-size: clamp(36px, 11vw, 56px);
+  .hero-cta-row {
+    gap: 16px;
   }
 
-  .hero-actions {
+  .hero-stack-marks {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .contact-actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero-actions .btn {
+  .contact-actions .btn {
     width: 100%;
   }
 
-  .process-timeline {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .process-step__connector {
-    display: none;
-  }
-
-  .process-step {
-    padding-left: 1rem;
-    border-left: 1px solid rgba(199, 255, 0, 0.32);
-  }
-
-  .process-step__head {
-    margin-bottom: 0.85rem;
-  }
-
-  .contact-cta-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .contact-cta-row .btn {
-    width: 100%;
-  }
-
-  .contact-cta-row .circle-icon-btn {
-    display: none;
-  }
-
-  .footer-brand-wrap {
+  .footer-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .footer-divider {
-    width: 48px;
-    height: 1px;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .footer-utility-col {
-    flex-direction: row;
-  }
-
-  .process-glass-accent,
-  .contact-glass-accent {
-    display: none;
-  }
-}
-
-/* Small Mobile (<= 340px) */
-@media (max-width: 340px) {
-  :root {
-    --container-pad: 1rem;
-  }
-
-  .display-heading--hero {
-    font-size: 2.35rem;
-  }
-
-  .brand-wordmark {
-    font-size: 1.05rem;
-  }
-
-  .nova-tag {
-    font-size: 0.6rem;
-    padding: 0.35rem 0.7rem;
   }
 }

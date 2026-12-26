@@ -2,79 +2,120 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Andre Lucas — Creative Developer &amp; Web Designer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>André Lukas — Premium Websites &amp; Landing Pages | React, Next.js</title>
     <meta
       name="description"
-      content="Portfolio of Andre Lucas, an independent Creative Developer & Web Designer based in Brazil, building custom responsive websites and interactive digital experiences worldwide."
+      content="I’m André Lukas, a Brazil-based creative developer building fast, art-directed websites and landing pages with React, Next.js and TypeScript. Working worldwide."
     />
-    <meta property="og:title" content="Andre Lucas — Creative Developer & Web Designer" />
+    <meta property="og:title" content="André Lukas — Premium Websites &amp; Landing Pages | React, Next.js" />
     <meta
       property="og:description"
-      content="Creative web design, front-end development, and interactive digital experiences for international brands and studios."
+      content="Premium websites for service brands that need to look established and convert enquiries. Built with React, Next.js and TypeScript."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lksolucoestec.github.io/Developerwebsite/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#080808" />
-    <link rel="canonical" href="https://andrelucas.example/" />
+    <meta name="theme-color" content="#DCEAF7" />
+    <link rel="canonical" href="https://lksolucoestec.github.io/Developerwebsite/" />
     <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
 
-    <!-- Fonts: Bricolage Grotesque / Familjen Grotesk (Hero Grotesk), Space Mono (Technical Mono), Anton & Inter (Sections) -->
+    <!-- Structured Data: Person & ProfessionalService -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://lksolucoestec.github.io/Developerwebsite/#person",
+            "name": "André Lukas",
+            "jobTitle": "Creative Developer & Web Designer",
+            "description": "Brazil-based creative developer building fast, art-directed websites and landing pages with React, Next.js and TypeScript for service brands worldwide.",
+            "url": "https://lksolucoestec.github.io/Developerwebsite/",
+            "email": "mailto:lkssoltech@gmail.com",
+            "address": { "@type": "PostalAddress", "addressCountry": "BR" },
+            "knowsAbout": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "APIs", "Technical SEO"],
+            "sameAs": ["https://github.com/LkSolucoesTec", "https://www.aiwebstudio.com.br/", "https://www.linkedin.com/in/andrelkstech"]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://lksolucoestec.github.io/Developerwebsite/#service",
+            "name": "André Lukas — LKS Soluções Tecnológicas",
+            "url": "https://lksolucoestec.github.io/Developerwebsite/",
+            "provider": { "@id": "https://lksolucoestec.github.io/Developerwebsite/#person" },
+            "areaServed": ["Worldwide", "United States", "Europe", "Brazil"],
+            "availableLanguage": ["en", "pt-BR"],
+            "email": "mailto:lkssoltech@gmail.com",
+            "sameAs": ["https://github.com/LkSolucoesTec", "https://www.aiwebstudio.com.br/", "https://www.linkedin.com/in/andrelkstech"]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Familjen+Grotesk:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Progressive-enhancement flag before CSS paints to prevent reveal flash -->
+    <!-- GSAP + ScrollTrigger via native ES module import map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js",
+          "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger.js"
+        }
+      }
+    </script>
+
     <script>
       document.documentElement.classList.add('js');
     </script>
 
-    <!-- Modular CSS3 Architecture -->
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/layout.css" />
     <link rel="stylesheet" href="./css/components.css" />
-    <link rel="stylesheet" href="./css/animations.css" />
+    <link rel="stylesheet" href="./css/motion.css" />
     <link rel="stylesheet" href="./css/responsive.css" />
   </head>
   <body id="top">
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-    <div class="preloader" id="preloader" aria-hidden="true">
-      <p class="preloader__logo">ANDRE LUCAS<span class="brand-wordmark__dot">.</span></p>
-    </div>
-
+    <div class="liquid-progress" id="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- ================================================================
-         1. HEADER / NAVIGATION
-         ================================================================ -->
+    <!-- Minimalist Navbar -->
     <header class="site-header" id="site-header">
-      <div class="header-inner">
-        <div class="brand-lockup">
-          <a href="#top" class="brand-wordmark">
-            ANDRE LUCAS<span class="brand-wordmark__dot">.</span>
-          </a>
-          <span class="brand-divider" aria-hidden="true"></span>
-          <p class="brand-descriptor">
-            CREATIVE DEVELOPER<br />&amp; WEB DESIGNER
-          </p>
-          <span class="brand-rule" aria-hidden="true"></span>
-        </div>
+      <div class="container header-inner">
+        <a href="#top" class="brand-lockup" aria-label="LKS Home">
+          <span class="brand-wordmark">LKS</span>
+          <span class="brand-dash" aria-hidden="true"></span>
+        </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
           <ul class="nav-links">
-            <li><a href="#work" class="nav-link">WORK</a></li>
-            <li><a href="#services" class="nav-link">SERVICES</a></li>
-            <li><a href="#about" class="nav-link">ABOUT</a></li>
+            <li><a href="#work" class="nav-link">Portfolio</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
           </ul>
-          <a href="#contact" class="btn btn--lime btn--header-cta btn--fill-slide">
-            <span class="btn__label">LET'S TALK <span class="btn__arrow" aria-hidden="true">&#8599;</span></span>
-          </a>
         </nav>
+
+        <div class="header-actions">
+          <button type="button" class="lang-pill" id="lang-indicator" aria-label="Language: English">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+              <path d="M2.5 12h19" />
+            </svg>
+            <span>EN</span>
+          </button>
+          <a href="#contact" class="btn btn--dark">
+            <span>Let's Talk</span>
+            <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
 
         <button
           type="button"
@@ -92,7 +133,7 @@
       </div>
     </header>
 
-    <!-- Accessible Mobile Navigation Drawer -->
+    <!-- Accessible Mobile Drawer -->
     <div
       class="mobile-drawer"
       id="mobile-drawer"
@@ -102,400 +143,471 @@
       aria-label="Mobile navigation"
     >
       <nav aria-label="Mobile links">
-        <ul class="mobile-drawer__links">
-          <li>
-            <a href="#work" class="mobile-drawer__link">
-              <span>Work</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </li>
-          <li>
-            <a href="#services" class="mobile-drawer__link">
-              <span>Services</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </li>
-          <li>
-            <a href="#about" class="mobile-drawer__link">
-              <span>About</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </li>
-          <li>
-            <a href="#process" class="mobile-drawer__link">
-              <span>Process</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </li>
-          <li>
-            <a href="#contact" class="mobile-drawer__link">
-              <span>Let's Talk</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </li>
+        <ul>
+          <li><a href="#work" class="mobile-drawer__link"><span>Portfolio</span><span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="#about" class="mobile-drawer__link"><span>About</span><span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="#services" class="mobile-drawer__link"><span>Services</span><span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="#contact" class="mobile-drawer__link"><span>Contact</span><span aria-hidden="true">&#8599;</span></a></li>
         </ul>
       </nav>
-      <div class="mobile-drawer__meta">
-        <a
-          href="mailto:lkssoltech@gmail.com?subject=New%20Website%20Project%20Inquiry"
-          class="btn btn--lime btn--fill-slide"
-        >
-          <span class="btn__label">START A PROJECT <span class="btn__arrow" aria-hidden="true">&#8599;</span></span>
+      <div>
+        <a href="#contact" class="btn btn--dark" style="width: 100%;">
+          <span>Let's Talk</span>
+          <span class="btn__arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <p class="location-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5" />
-            <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
-            <path d="M2.5 12h19M4.2 7.5h15.6M4.2 16.5h15.6" />
-          </svg>
-          BRAZIL &middot; WORKING WORLDWIDE
-        </p>
       </div>
     </div>
 
     <main id="main-content">
-      <!-- ================================================================
-           2. HERO — DUAL WEBGL SHADER ARCHITECTURE (CANVAS A + CANVAS B)
-           ================================================================ -->
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <canvas
-          id="hero-cloud-canvas"
-          class="hero-canvas hero-canvas--cloud"
-          aria-hidden="true"
-        ></canvas>
-        <canvas
-          id="hero-ribbon-canvas"
-          class="hero-canvas hero-canvas--ribbon"
-          aria-hidden="true"
-        ></canvas>
-        <div class="hero-grain-overlay" aria-hidden="true"></div>
+      <!-- LAYERED LIQUID-GLASS HERO -->
+      <section class="hero-glass" id="hero" aria-labelledby="hero-title">
+        <!-- Layer 1: Oversized LKS Watermark -->
+        <div class="hero-watermark" id="hero-watermark" aria-hidden="true">LKS</div>
 
-        <div class="hero-content-layer">
-          <div class="hero-decor-vectors" aria-hidden="true">
-            <span class="hero-orbit-ring" data-hero-step="8"></span>
-            <span class="hero-diag-line" data-hero-step="8"></span>
-            <span class="hero-hud-crosshair" data-hero-step="8">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M12 1v22" stroke="#CCFF00" stroke-width="1.25" />
-                <path d="M1 12h22" stroke="#F4F1EA" stroke-width="1.25" />
-              </svg>
-            </span>
-          </div>
+        <!-- Layer 2: Liquid Glass Waves Background -->
+        <div class="hero-fluid-layer" id="hero-fluid" aria-hidden="true">
+          <img
+            src="./assets/images/hero-fluid-bg.jpg"
+            alt=""
+            width="1024"
+            height="571"
+            fetchpriority="high"
+          />
+        </div>
 
+        <!-- Layer 3: Responsive Subject Frame (desktop landscape / mobile portrait) -->
+        <div class="hero-subject-layer" id="hero-subject">
+          <picture>
+            <source media="(max-width: 899px)" srcset="./assets/images/hero-subject-mobile.jpg" />
+            <img
+              src="./assets/images/hero-subject-desktop.jpg"
+              alt="André Lukas sitting in a teal armchair working on a laptop surrounded by sculptural liquid glass waves"
+              width="1024"
+              height="571"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+
+        <!-- Ambient optical glass orbs (2-layer drift per ui-ux-pro-max) -->
+        <span class="ambient-orb ambient-orb--a" aria-hidden="true"></span>
+        <span class="ambient-orb ambient-orb--b" aria-hidden="true"></span>
+
+        <!-- Left-edge readability scrim -->
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <!-- Right role badge -->
+        <p class="hero-role-tag" aria-hidden="true">
+          <span>CREATIVE<br />DEVELOPER</span>
+          <span class="eyebrow__line"></span>
+        </p>
+
+        <!-- Layer 4: Foreground Editorial Copy -->
+        <div class="container hero-content">
           <div class="hero-copy" id="hero-copy">
-            <p class="hero-eyebrow" data-hero-step="1">
-              <span class="hero-eyebrow__num">01 /</span>
-              <span>CREATIVE DEVELOPER</span>
+            <p class="eyebrow" data-hero-stagger>
+              <strong class="eyebrow__name">ANDRÉ LUKAS</strong>
+              <span aria-hidden="true">&middot;</span>
+              <span>PREMIUM WEBSITES</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
             </p>
 
-            <div class="hero-headline-wrap">
-              <span class="hero-lime-spark" aria-hidden="true"></span>
-              <h1 class="hero-headline" id="hero-title">
-                <span class="hero-line-mask">
-                  <span class="hero-line-inner" data-hero-line="0">I BUILD</span>
-                </span>
-                <span class="hero-line-mask">
-                  <span class="hero-line-inner" data-hero-line="1">DIGITAL</span>
-                </span>
-                <span class="hero-line-mask">
-                  <span class="hero-line-inner hero-line-inner--pink" data-hero-line="2">EXPERIENCES.</span>
-                </span>
-              </h1>
-            </div>
+            <h1 class="hero-headline" id="hero-title" data-hero-stagger>
+              Premium websites for service brands that need to look established and convert enquiries.
+            </h1>
 
-            <p class="hero-description" data-hero-step="5">
-              Creative web design, front-end development, and interactive experiences that make
-              brands stand out.
+            <p class="hero-subtitle" data-hero-stagger>
+              I’m <strong>André Lukas</strong>, a Brazil-based creative developer building fast, art-directed
+              websites and landing pages with React, Next.js and TypeScript. Working worldwide.
             </p>
 
-            <div class="hero-actions" data-hero-step="6">
-              <a href="#work" class="btn btn--lime btn--hero-pill btn--fill-slide">
-                <span class="btn__label">VIEW WORK <span class="btn__arrow" aria-hidden="true">&#8599;</span></span>
+            <div class="hero-cta-row" data-hero-stagger>
+              <a href="#work" class="btn btn--dark">
+                <span>View My Portfolio</span>
+                <span class="btn__arrow" aria-hidden="true">&rarr;</span>
               </a>
-              <a href="#services" class="btn btn--ghost-hero btn--hero-pill">MY SERVICES</a>
+
+              <a href="#contact" class="btn btn--outline-dark">
+                <span>Start a project</span>
+              </a>
+
+              <div class="hero-stack-marks" aria-label="Primary technologies: React, Next.js, TypeScript, JavaScript">
+                <!-- React -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+                </svg>
+                <!-- Next.js -->
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2.4 13.8H8.2V8.2h1.4l4.7 6.3V8.2h1.4v7.6h-1.4L9.6 9.5v6.3z" />
+                </svg>
+                <!-- TypeScript -->
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="3" />
+                  <text x="12" y="16" text-anchor="middle" fill="#EAF3FB" font-family="Inter, sans-serif" font-size="9" font-weight="800">TS</text>
+                </svg>
+                <!-- JavaScript -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2" />
+                  <text x="12" y="15.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter, sans-serif" font-size="8" font-weight="800">JS</text>
+                </svg>
+              </div>
             </div>
           </div>
+        </div>
 
-          <p class="hero-location-badge" data-hero-step="7">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <!-- Hero Bottom Bar -->
+        <div class="container hero-bottom">
+          <p class="hero-bottom-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <circle cx="12" cy="12" r="9.5" />
-              <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
-              <path d="M2.5 12h19M4.2 7.5h15.6M4.2 16.5h15.6" />
+              <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+              <path d="M2.5 12h19M4.5 7.5h15M4.5 16.5h15" />
             </svg>
-            <span>BRAZIL &middot; WORKING WORLDWIDE</span>
+            <span>WORLDWIDE<br />REMOTE WORK</span>
           </p>
 
-          <span class="hero-hud-slashes" data-hero-step="8" aria-hidden="true">///</span>
-
-          <div class="hero-hud-stack" data-hero-step="8" aria-hidden="true">
-            <span class="hero-hud-stack__bar"></span>
-            <p class="hero-hud-stack__list">
-              <span>DESIGN</span>
-              <span>DEVELOPMENT</span>
-              <span>INTERACTION</span>
-            </p>
-          </div>
-
-          <div class="hero-hud-dots" data-hero-step="8" role="group" aria-label="Hero showcase slide indicators">
-            <button type="button" class="hero-hud-dot is-active" aria-label="Slide 1" aria-pressed="true"></button>
-            <button type="button" class="hero-hud-dot" aria-label="Slide 2" aria-pressed="false"></button>
-            <button type="button" class="hero-hud-dot" aria-label="Slide 3" aria-pressed="false"></button>
-          </div>
-
-          <a href="#services" class="scroll-down-btn" data-hero-step="9" aria-label="Scroll down to Services">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+          <a href="#work" class="hero-scroll-link" aria-label="Scroll to Selected Work">
+            <span>SCROLL</span>
+            <span aria-hidden="true">&darr;</span>
           </a>
         </div>
       </section>
 
-      <!-- ================================================================
-           3. SERVICES SECTION
-           ================================================================ -->
-      <section class="section section--ivory" id="services" aria-labelledby="services-title" data-reveal-section>
-        <div class="container services-layout">
-          <div>
-            <p class="section-kicker" data-reveal="fade-in">
-              <span class="section-kicker__num">02</span>
-              <span aria-hidden="true">/</span>
-              <span>SERVICES</span>
-            </p>
-            <h2 class="display-heading display-heading--section" id="services-title" data-split="lines">
-              WHAT I CAN<br />
-              DO FOR <span class="text-pink" data-overshoot="true">YOU.</span>
-            </h2>
-          </div>
-
-          <div class="services-grid" data-stagger="0.15">
-            <article class="service-card" data-reveal="fade-up" data-card-tilt="true">
-              <div class="service-card__top">
-                <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path pathLength="100" d="M12 3L2 8l10 5 10-5-10-5z" stroke-linejoin="round" />
-                  <path pathLength="100" d="M2 13l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path pathLength="100" d="M2 18l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <svg class="service-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="service-card__title">WEB DESIGN</h3>
-                <p class="service-card__text">
-                  Modern, strategic, and results-driven interfaces.
-                </p>
-              </div>
-            </article>
-
-            <article class="service-card" data-reveal="fade-up" data-card-tilt="true">
-              <div class="service-card__top">
-                <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path pathLength="100" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <svg class="service-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="service-card__title">DEVELOPMENT</h3>
-                <p class="service-card__text">
-                  Custom, responsive, and high-performance websites.
-                </p>
-              </div>
-            </article>
-
-            <article class="service-card" data-reveal="fade-up" data-card-tilt="true">
-              <div class="service-card__top">
-                <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path pathLength="100" d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z" stroke-linejoin="round" />
-                </svg>
-                <svg class="service-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="service-card__title">INTERACTIONS</h3>
-                <p class="service-card__text">
-                  Engaging experiences with purposeful motion and detail.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           4. FEATURED WORK — NOVA DIGITAL STUDIO
-           ================================================================ -->
-      <section class="section section--black nova-section" id="work" aria-labelledby="nova-title" data-reveal-section>
-        <div class="nova-ambient" aria-hidden="true"></div>
-
-        <img
-          src="./assets/images/process-glass-accent.webp"
-          alt=""
-          width="114"
-          height="126"
-          loading="lazy"
-          decoding="async"
-          class="nova-corner-accent anim-float-loop"
-          data-parallax="0.08"
-          aria-hidden="true"
-        />
-
-        <div class="container nova-layout">
-          <div class="nova-info">
-            <p class="section-kicker" data-reveal="fade-in">
-              <span class="section-kicker__num">03</span>
-              <span aria-hidden="true">/</span>
-              <span>FEATURED WORK</span>
-            </p>
-
-            <h2 class="sr-only" id="nova-title">NOVA Digital Studio — Independent Concept Project</h2>
-
-            <div class="nova-brand-lockup" data-reveal="mask">
-              <div class="nova-wordmark" aria-hidden="true">
-                <svg viewBox="0 0 280 58" fill="none">
-                  <!-- Geometric NOVA® wordmark -->
-                  <path d="M6 52V6h12l26 30V6h11v46H43L17 22v30H6z" fill="currentColor" />
-                  <rect x="68" y="10" width="54" height="38" rx="19" stroke="currentColor" stroke-width="10" />
-                  <path d="M132 6h12l17 34L178 6h12l-23 46h-12L132 6z" fill="currentColor" />
-                  <path d="M192 52L216 6h12l24 46h-12l-18-35-18 35h-12z" fill="currentColor" />
-                  <path d="M206 38h32" stroke="currentColor" stroke-width="6" />
-                  <circle cx="264" cy="14" r="8" stroke="currentColor" stroke-width="2" />
-                  <text x="264" y="17.5" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="9" font-weight="700">R</text>
-                </svg>
-              </div>
-              <p class="nova-subtitle">DIGITAL STUDIO</p>
-            </div>
-
-            <div class="nova-rule" data-reveal="scale-x" data-delay="0.12" aria-hidden="true"></div>
-
+      <!-- TRUST & CREDIBILITY STRIP (ui-ux-pro-max scannable proof before work) -->
+      <section class="trust-strip" aria-label="Studio standards and delivery guarantees">
+        <div class="container trust-strip__grid">
+          <div class="trust-item">
+            <span class="trust-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round" />
+              </svg>
+            </span>
             <div>
-              <p class="nova-description" data-reveal="fade-up" data-delay="0.16">
-                A self-initiated digital studio concept combining bold visual identity, immersive
-                design, and custom front-end development.
-              </p>
-
-              <p class="nova-classification" data-reveal="fade-in" data-delay="0.2">INDEPENDENT CONCEPT PROJECT</p>
-
-              <ul class="nova-tags" aria-label="Project disciplines" data-stagger="0.08" data-delay="0.22">
-                <li class="nova-tag" data-reveal="pop">CREATIVE DIRECTION</li>
-                <li class="nova-tag" data-reveal="pop">WEB DESIGN</li>
-                <li class="nova-tag" data-reveal="pop">DEVELOPMENT</li>
-              </ul>
-            </div>
-
-            <div data-reveal="fade-up" data-delay="0.32">
-              <button type="button" class="btn btn--lime btn--fill-slide" data-open-nova-modal>
-                <span class="btn__label">EXPLORE CASE STUDY <span class="btn__arrow" aria-hidden="true">&#8599;</span></span>
-              </button>
+              <p class="trust-item__value">Fast First Paint</p>
+              <p class="trust-item__label">Lean code &amp; zero bloat</p>
             </div>
           </div>
 
-          <div class="nova-showcase-perspective" id="nova-showcase-perspective">
-            <button
-              type="button"
-              class="nova-showcase-frame"
-              id="nova-showcase-frame"
-              data-reveal="mask-up"
-              data-delay="0.18"
-              data-open-nova-modal
-              aria-label="Open NOVA Digital Studio independent concept case study"
-            >
-              <img
-                src="./assets/images/nova-studio-preview.webp"
-                alt="NOVA Digital Studio homepage concept featuring Beyond Ordinary headline and chrome glass sculpture with green reflections"
-                width="590"
-                height="320"
-                loading="lazy"
-                decoding="async"
-                class="nova-showcase-img"
-              />
-              <span class="nova-cursor-badge" aria-hidden="true">
-                EXPLORE THE PROJECT <span class="nova-cursor-badge__arrow">&#8599;</span>
-              </span>
-            </button>
+          <div class="trust-item">
+            <span class="trust-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9.5" />
+                <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+                <path d="M2.5 12h19" />
+              </svg>
+            </span>
+            <div>
+              <p class="trust-item__value">US &amp; EU Overlap</p>
+              <p class="trust-item__label">Brazil-based, async-ready</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke-linejoin="round" />
+                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <p class="trust-item__value">WCAG Accessible</p>
+              <p class="trust-item__label">Contrast, keyboard &amp; motion</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <p class="trust-item__value">Mobile-First Craft</p>
+              <p class="trust-item__label">Tuned 375px to 1440px+</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================
-           5. ABOUT SECTION
-           ================================================================ -->
-      <section class="section section--ivory" id="about" aria-labelledby="about-title" data-reveal-section>
-        <div class="container about-layout">
-          <div>
-            <p class="section-kicker" data-reveal="fade-in">
-              <span class="section-kicker__num">04</span>
-              <span aria-hidden="true">/</span>
-              <span>ABOUT</span>
+      <!-- SELECTED WORK (Deep Teal-Slate Showcase Band with Dynamic Hover Backdrop) -->
+      <section class="section section--dark work-section" id="work" aria-labelledby="work-title">
+        <div class="work-ambient work-ambient--purple" aria-hidden="true"></div>
+        <div class="work-ambient work-ambient--red" aria-hidden="true"></div>
+        <div class="work-ambient work-ambient--green" aria-hidden="true"></div>
+        <div class="container work-section__inner">
+          <div class="section-header" data-reveal>
+            <p class="eyebrow">
+              <span>Selected Work</span>
+              <span class="eyebrow__line" data-rule-draw aria-hidden="true"></span>
             </p>
-
-            <h2 class="display-heading display-heading--section" id="about-title" data-split="lines">
-              THE PERSON<br />
-              BEHIND<br />
-              THE <span class="text-pink">PIXELS.</span>
-            </h2>
+            <h2 class="section-title" id="work-title">Built to look established and convert.</h2>
+            <p class="section-subtitle">
+              Real live storefronts and studio platforms alongside a clearly labelled R&amp;D visual concept.
+            </p>
           </div>
 
-          <div class="about-portrait-wrap">
-            <div class="about-portrait-backdrop anim-sway-loop" data-reveal="mask-left">
+          <div class="work-grid" data-stagger-cards>
+            <!-- 1. AIWebStudio (Featured Top Card — Purple Theme on Hover) -->
+            <article class="work-card work-card--featured" data-reveal data-work-theme="purple">
+              <a
+                href="https://www.aiwebstudio.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="work-card__media"
+                aria-label="Open AIWebStudio live website"
+              >
+                <img
+                  src="./assets/images/aiwebstudio-preview.jpg"
+                  alt="AIWebStudio creative technology studio homepage"
+                  width="1024"
+                  height="475"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="work-card__badge">Live</span>
+              </a>
+              <div class="work-card__body">
+                <p class="work-card__meta">01 &middot; Creative Technology Studio</p>
+                <h3 class="work-card__title">AIWebStudio</h3>
+                <p class="work-card__desc">
+                  Creative technology studio &amp; AI-assisted web presence. Its English positioning
+                  serves broader studio, product, and international client acquisition goals.
+                </p>
+                <ul class="pill-list">
+                  <li class="pill">Brand Architecture</li>
+                  <li class="pill">Next.js</li>
+                  <li class="pill">AI Positioning</li>
+                </ul>
+                <a
+                  href="https://www.aiwebstudio.com.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline-light work-card__action"
+                >
+                  <span>Visit live site &#8599;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 2. Rogers Miniaturas (Red Theme on Hover) -->
+            <article class="work-card" data-reveal data-work-theme="red">
+              <a
+                href="https://lksolucoestec.github.io/rogersminiatura/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="work-card__media"
+                aria-label="Open Rogers Miniaturas live website"
+              >
+                <img
+                  src="./assets/images/roger-miniatures.jpg"
+                  alt="Rogers Miniaturas automotive collectibles storefront with Ford Mustang hero and 1:18 scale selector"
+                  width="1024"
+                  height="472"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="work-card__badge">Live</span>
+              </a>
+              <div class="work-card__body">
+                <p class="work-card__meta">02 &middot; Automotive Collectibles</p>
+                <h3 class="work-card__title">Rogers Miniaturas</h3>
+                <p class="work-card__desc">
+                  Automotive &amp; collectible storefront concept featuring a Ford Mustang hero,
+                  dark crimson/obsidian UI, interactive scale selector, and garage storytelling.
+                </p>
+                <ul class="pill-list">
+                  <li class="pill">Storefront UI</li>
+                  <li class="pill">Scale Selector</li>
+                  <li class="pill">Interactive Motion</li>
+                </ul>
+                <a
+                  href="https://lksolucoestec.github.io/rogersminiatura/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline-light work-card__action"
+                >
+                  <span>Visit live site &#8599;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. NOVA® Digital Studio (Green Theme on Hover) -->
+            <article class="work-card" data-reveal data-work-theme="green">
+              <button
+                type="button"
+                class="work-card__media"
+                data-open-nova-modal
+                aria-label="Open NOVA Digital Studio R&D concept modal"
+              >
+                <img
+                  src="./assets/images/nova-studio-preview.webp"
+                  alt="NOVA Digital Studio R&D concept visual study"
+                  width="590"
+                  height="320"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="work-card__badge">R&amp;D Concept (Non-Client)</span>
+              </button>
+              <div class="work-card__body">
+                <p class="work-card__meta">03 &middot; R&amp;D Concept (Non-Client)</p>
+                <h3 class="work-card__title">NOVA&reg; Digital Studio</h3>
+                <p class="work-card__desc">
+                  Independent visual direction &amp; shader/motion study exploring sculptural glass
+                  framing and restrained interactive choreography.
+                </p>
+                <ul class="pill-list">
+                  <li class="pill">Creative Direction</li>
+                  <li class="pill">Motion R&amp;D</li>
+                  <li class="pill">Front-End</li>
+                </ul>
+                <button
+                  type="button"
+                  class="btn btn--outline-light work-card__action"
+                  data-open-nova-modal
+                >
+                  <span>Read design notes &#8599;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES (Light Ice Band) -->
+      <section class="section section--ice" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="eyebrow">
+              <span>Services</span>
+              <span class="eyebrow__line" data-rule-draw aria-hidden="true"></span>
+            </p>
+            <h2 class="section-title" id="services-title">Four focused packages.</h2>
+            <p class="section-subtitle">
+              Scoped, fixed-outcome engagements designed for service brands ready to elevate trust and enquiries.
+            </p>
+          </div>
+
+          <div class="services-grid" data-stagger-cards>
+            <article class="service-card" data-reveal>
+              <div class="service-card__head">
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M3 9h18M9 20V9" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="service-card__num">01</span>
+              </div>
+              <h3 class="service-card__title">Premium Business Websites</h3>
+              <p class="service-card__text">
+                Authority-driven institutional websites crafted to clarify your offer and win qualified enquiries.
+              </p>
+              <span class="service-card__scope">SCOPE &middot; STRATEGY &middot; DESIGN &middot; BUILD</span>
+            </article>
+            <article class="service-card" data-reveal>
+              <div class="service-card__head">
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 17l6-6 4 4 6-8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M15 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="service-card__num">02</span>
+              </div>
+              <h3 class="service-card__title">Sales &amp; Lead-Capture Landing Pages</h3>
+              <p class="service-card__text">
+                Conversion-focused pages built around crisp copy hierarchy, fast load times, and clear contact flows.
+              </p>
+              <span class="service-card__scope">SCOPE &middot; COPY HIERARCHY &middot; CONVERSION</span>
+            </article>
+            <article class="service-card" data-reveal>
+              <div class="service-card__head">
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M20 4v4.5h-4.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M20 12a8 8 0 0 1-13.66 5.66L4 15.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4 20v-4.5h4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="service-card__num">03</span>
+              </div>
+              <h3 class="service-card__title">Website Redesign</h3>
+              <p class="service-card__text">
+                Strategic visual, UX, and performance overhauls replacing outdated sites with modern digital flagships.
+              </p>
+              <span class="service-card__scope">SCOPE &middot; UX AUDIT &middot; REBUILD &middot; SEO</span>
+            </article>
+            <article class="service-card" data-reveal>
+              <div class="service-card__head">
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="service-card__num">04</span>
+              </div>
+              <h3 class="service-card__title">Motion &amp; Interactive Experiences</h3>
+              <p class="service-card__text">
+                Purposeful GSAP choreography, smooth parallax, and micro-interactions engineered for 60fps restraint.
+              </p>
+              <span class="service-card__scope">SCOPE &middot; GSAP &middot; MICRO-INTERACTIONS</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT & CORE STACK (Ice-Blue Mist Band) -->
+      <section class="section section--ice-alt" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about-grid">
+            <div class="portrait-frame" data-reveal>
               <img
                 src="./assets/images/andre-lucas-portrait.webp"
-                alt="Studio portrait of Andre Lucas, Creative Developer and Web Designer"
+                alt="Portrait of André Lukas, creative developer and web designer"
                 width="800"
                 height="1000"
                 loading="lazy"
                 decoding="async"
-                class="about-portrait-img"
-                id="about-portrait-img"
               />
             </div>
-          </div>
 
-          <div class="about-content">
-            <div class="about-top-row">
-              <p class="about-bio" data-split="bio-lines" data-delay="0.1">
-                I'm Andre Lucas, a Creative Developer &amp; Web Designer based in Brazil, focused on
-                creating digital experiences that combine design, technology, and personality.
-              </p>
-
-              <svg
-                class="about-arrow-decor"
-                data-reveal="fade-in"
-                data-delay="0.2"
-                viewBox="0 0 48 48"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                aria-hidden="true"
-              >
-                <path d="M10 38L38 10M16 10h22v22" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-
-            <div class="about-skills" data-stagger="0.15" data-delay="0.15">
-              <div class="skill-item" data-reveal="fade-up">
-                <span class="skill-item__slash" aria-hidden="true"></span>
-                <div>
-                  <h3 class="skill-item__title">DESIGN</h3>
-                  <p class="skill-item__detail">UI / UX</p>
-                </div>
+            <div class="about-content" data-reveal>
+              <div class="section-header" style="margin-bottom: 0;">
+                <p class="eyebrow">
+                  <span>About &amp; Core Stack</span>
+                  <span class="eyebrow__line" data-rule-draw aria-hidden="true"></span>
+                </p>
+                <h2 class="section-title" id="about-title">Design clarity meets senior engineering.</h2>
+                <p class="section-subtitle">
+                  I’m André Lukas, partnering directly with founders and service brands worldwide.
+                  Based in Brazil with reliable async overlap across US and European timezones.
+                </p>
               </div>
 
-              <div class="skill-item" data-reveal="fade-up">
-                <span class="skill-item__slash" aria-hidden="true"></span>
-                <div>
-                  <h3 class="skill-item__title">CODE</h3>
-                  <p class="skill-item__detail">HTML / CSS / JS / REACT / NODE / PYTHON</p>
+              <div class="info-list">
+                <div class="info-row">
+                  <span class="info-row__label">Core Stack</span>
+                  <ul class="pill-list" aria-label="Core engineering stack">
+                    <li class="pill pill--light">React</li>
+                    <li class="pill pill--light">Next.js</li>
+                    <li class="pill pill--light">TypeScript</li>
+                    <li class="pill pill--light">Tailwind CSS</li>
+                    <li class="pill pill--light">Node.js</li>
+                    <li class="pill pill--light">Supabase</li>
+                    <li class="pill pill--light">APIs</li>
+                    <li class="pill pill--light">Technical SEO</li>
+                  </ul>
                 </div>
-              </div>
 
-              <div class="skill-item" data-reveal="fade-up">
-                <span class="skill-item__slash" aria-hidden="true"></span>
-                <div>
-                  <h3 class="skill-item__title">EXPERIENCE</h3>
-                  <p class="skill-item__detail">CREATIVE &amp; INTERACTIVE</p>
+                <div class="info-row">
+                  <span class="info-row__label">Working Model</span>
+                  <span class="info-row__value">Remote worldwide &middot; Async overlap (US &amp; EU timezones)</span>
                 </div>
               </div>
             </div>
@@ -503,340 +615,239 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           6. PROCESS SECTION
-           ================================================================ -->
-      <section class="section section--black" id="process" aria-labelledby="process-title" data-reveal-section>
-        <img
-          src="./assets/images/process-glass-accent.webp"
-          alt=""
-          width="114"
-          height="126"
-          loading="lazy"
-          decoding="async"
-          class="process-glass-accent anim-float-loop"
-          data-parallax="0.1"
-          aria-hidden="true"
-        />
-
-        <div class="container process-layout">
-          <div>
-            <p class="section-kicker" data-reveal="fade-in">
-              <span class="section-kicker__num">05</span>
-              <span aria-hidden="true">/</span>
-              <span>PROCESS</span>
+      <!-- HOW I WORK (PROCESS) -->
+      <section class="section section--dark" id="process" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="eyebrow">
+              <span>How I Work</span>
+              <span class="eyebrow__line" data-rule-draw aria-hidden="true"></span>
             </p>
-
-            <h2 class="display-heading display-heading--section" id="process-title" data-split="lines">
-              A SIMPLE<br />
-              PROCESS.<br />
-              <span class="text-lime">GREAT RESULTS.</span>
-            </h2>
+            <h2 class="section-title" id="process-title">Clear process. Predictable delivery.</h2>
+            <p class="section-subtitle">
+              A focused four-stage workflow designed to keep projects on schedule and aligned with your goals.
+            </p>
           </div>
 
-          <ol class="process-timeline" id="process-timeline">
-            <li class="process-step" data-process-step="0">
-              <div class="process-step__head">
-                <span class="process-step__circle">
-                  <svg class="process-step__ring" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle cx="24" cy="24" r="22.5" pathLength="100" />
-                  </svg>
-                  <span class="process-step__num-mask"><span class="process-step__num">01</span></span>
-                </span>
-                <span class="process-step__connector" aria-hidden="true"></span>
+          <ol class="process-grid">
+            <li class="process-card" data-reveal>
+              <div class="process-card__top">
+                <span class="process-card__num">01</span>
+                <span class="process-card__time">1&ndash;2 DAYS</span>
               </div>
-              <h3 class="process-step__title">DISCOVER</h3>
-              <p class="process-step__text">
-                Understand your goals, brand, and project needs.
-              </p>
+              <h3 class="process-card__title">Discovery &amp; Scope</h3>
+              <p class="process-card__text">Goals, audience, sitemap, and fixed proposal.</p>
             </li>
 
-            <li class="process-step" data-process-step="1">
-              <div class="process-step__head">
-                <span class="process-step__circle">
-                  <svg class="process-step__ring" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle cx="24" cy="24" r="22.5" pathLength="100" />
-                  </svg>
-                  <span class="process-step__num-mask"><span class="process-step__num">02</span></span>
-                </span>
-                <span class="process-step__connector" aria-hidden="true"></span>
+            <li class="process-card" data-reveal>
+              <div class="process-card__top">
+                <span class="process-card__num">02</span>
+                <span class="process-card__time">3&ndash;5 DAYS</span>
               </div>
-              <h3 class="process-step__title">DESIGN</h3>
-              <p class="process-step__text">
-                Create a visual direction and a strategic solution.
-              </p>
+              <h3 class="process-card__title">Design &amp; Direction</h3>
+              <p class="process-card__text">Visual system, responsive layouts, and copy alignment.</p>
             </li>
 
-            <li class="process-step" data-process-step="2">
-              <div class="process-step__head">
-                <span class="process-step__circle">
-                  <svg class="process-step__ring" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle cx="24" cy="24" r="22.5" pathLength="100" />
-                  </svg>
-                  <span class="process-step__num-mask"><span class="process-step__num">03</span></span>
-                </span>
-                <span class="process-step__connector" aria-hidden="true"></span>
+            <li class="process-card" data-reveal>
+              <div class="process-card__top">
+                <span class="process-card__num">03</span>
+                <span class="process-card__time">1&ndash;2 WEEKS</span>
               </div>
-              <h3 class="process-step__title">BUILD</h3>
-              <p class="process-step__text">
-                Turn the design into a responsive, high-quality website.
-              </p>
+              <h3 class="process-card__title">Build &amp; Motion</h3>
+              <p class="process-card__text">React/Next.js or high-speed front-end, SEO, and GSAP interactions.</p>
             </li>
 
-            <li class="process-step" data-process-step="3">
-              <div class="process-step__head">
-                <span class="process-step__circle">
-                  <svg class="process-step__ring" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle cx="24" cy="24" r="22.5" pathLength="100" />
-                  </svg>
-                  <span class="process-step__num-mask"><span class="process-step__num">04</span></span>
-                </span>
+            <li class="process-card" data-reveal>
+              <div class="process-card__top">
+                <span class="process-card__num">04</span>
+                <span class="process-card__time">2&ndash;3 DAYS</span>
               </div>
-              <h3 class="process-step__title">LAUNCH</h3>
-              <p class="process-step__text">
-                Test, refine, and prepare the website for launch.
-              </p>
+              <h3 class="process-card__title">QA, Launch &amp; Handover</h3>
+              <p class="process-card__text">Performance checks, domain/deploy, and clean documentation.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- ================================================================
-           7. CONTACT SECTION
-           ================================================================ -->
-      <section class="section section--lime contact-section" id="contact" aria-labelledby="contact-title" data-reveal-section>
-        <img
-          src="./assets/images/contact-glass-accent.webp"
-          alt=""
-          width="114"
-          height="147"
-          loading="lazy"
-          decoding="async"
-          class="contact-glass-accent anim-float-loop"
-          data-parallax="0.1"
-          aria-hidden="true"
-        />
-
-        <div class="container contact-layout">
-          <div>
-            <p class="section-kicker" data-reveal="fade-in">
-              <span class="section-kicker__num">06</span>
-              <span aria-hidden="true">/</span>
-              <span>CONTACT</span>
+      <!-- FAQ (Accessible Accordion) -->
+      <section class="section section--ice-alt" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-layout">
+          <div class="section-header" data-reveal>
+            <p class="eyebrow">
+              <span>FAQ</span>
+              <span class="eyebrow__line" data-rule-draw aria-hidden="true"></span>
             </p>
-
-            <h2 class="display-heading display-heading--section" id="contact-title" data-split="lines">
-              LET'S MAKE<br />
-              <span class="contact-something-underline">SOMETHING</span> <span class="text-pink" data-overshoot="true">GREAT.</span>
-            </h2>
+            <h2 class="section-title" id="faq-title">Common questions.</h2>
+            <p class="section-subtitle">
+              Straight answers on timelines, revisions, international invoicing, and async communication.
+            </p>
           </div>
 
-          <div class="contact-right">
-            <p class="contact-description" data-reveal="fade-up" data-delay="0.1">
-              Have an idea, a brand, or a website that needs a fresh perspective? Let's turn it
-              into a digital experience worth remembering.
+          <div class="faq-list">
+            <details class="faq-item" data-reveal>
+              <summary class="faq-question">
+                <span>What is the typical timeline for a website or landing page?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Landing pages: 1&ndash;2 weeks; multi-page business websites: 3&ndash;4 weeks,
+                  depending on content readiness.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" data-reveal>
+              <summary class="faq-question">
+                <span>How do revisions work?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  2 structured revision rounds included at design and pre-launch stages so projects
+                  stay on schedule.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" data-reveal>
+              <summary class="faq-question">
+                <span>How do we handle payment and invoicing?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  50% to book the slot, 50% on final delivery before launch. International invoices
+                  supported via Wise, Payoneer, or Stripe.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" data-reveal>
+              <summary class="faq-question">
+                <span>What do you need from me to get started?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Brief overview of your offer, reference sites you like, brand assets/logo, and
+                  target launch window. I can also help refine the page copy.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" data-reveal>
+              <summary class="faq-question">
+                <span>How do time zones and communication work?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Based in Brazil [UTC-3] with daily async updates and live call overlap with US
+                  East and European mornings.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT (Deep Teal-Obsidian Sheet) -->
+      <section class="section section--ice" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="contact-sheet" data-reveal>
+            <p class="eyebrow" style="color: var(--ink-light-muted);">
+              <span>Contact</span>
+              <span class="eyebrow__line" data-rule-draw aria-hidden="true"></span>
+            </p>
+            <h2 class="section-title" id="contact-title">Have a website to build or redesign?</h2>
+            <p class="section-subtitle" style="color: var(--ink-light-secondary);">
+              Tell me about the project, timeline and what success looks like.
             </p>
 
-            <div class="contact-cta-row">
-              <span class="btn-pulse-wrap" data-reveal="scale-in" data-delay="0.2">
-                <a
-                  href="mailto:lkssoltech@gmail.com?subject=New%20Website%20Project%20Inquiry"
-                  class="btn btn--dark btn--lg btn--contact-cta btn--fill-slide"
-                >
-                  <span class="btn__label">START A PROJECT <span class="btn__arrow" aria-hidden="true">&#8599;</span></span>
-                </a>
-              </span>
-
+            <div class="contact-actions">
               <a
-                href="mailto:lkssoltech@gmail.com?subject=New%20Website%20Project%20Inquiry"
-                class="circle-icon-btn"
-                data-reveal="fade-in"
-                data-delay="0.28"
-                aria-label="Send project inquiry email to lkssoltech@gmail.com"
+                href="https://wa.me/5511961608885?text=Hi%20Andr%C3%A9%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--light"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+                WhatsApp &#8599;
+              </a>
+              <a href="mailto:lkssoltech@gmail.com?subject=New%20Website%20Project%20Inquiry" class="btn btn--outline-light">
+                Email
+              </a>
+              <a href="https://www.linkedin.com/in/andrelkstech" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">
+                <span>LinkedIn &#8599;</span>
               </a>
             </div>
 
-            <div class="contact-direct-grid" data-reveal="fade-up" data-delay="0.26">
-              <a
-                href="mailto:lkssoltech@gmail.com?subject=New%20Website%20Project%20Inquiry"
-                class="contact-email-link"
-              >
+            <div class="contact-email-row">
+              <a href="mailto:lkssoltech@gmail.com?subject=New%20Website%20Project%20Inquiry" style="color: var(--ink-light); font-weight: 500;">
                 lkssoltech@gmail.com
               </a>
-
-              <a
-                href="https://wa.me/5511961608885?text=Hi%20Andre%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--outline-dark btn--sm"
-              >
-                CHAT ON WHATSAPP <span class="btn__arrow" aria-hidden="true">&#8599;</span>
-              </a>
+              <button type="button" class="copy-email-btn" id="copy-email-btn" data-copy-email="lkssoltech@gmail.com">
+                Copy email
+              </button>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ================================================================
-         8. FOOTER
-         ================================================================ -->
-    <footer class="site-footer" id="footer" data-reveal-section>
-      <div class="footer-glow" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="footer-top">
-          <div class="footer-brand-wrap">
-            <p class="display-heading display-heading--footer" data-split="lines">
-              ANDRE<br />
-              LUCAS<span class="text-lime">.</span>
-            </p>
-            <span class="footer-divider" data-reveal="fade-in" data-delay="0.18" aria-hidden="true"></span>
-            <p class="footer-role" data-reveal="fade-up" data-delay="0.22">
-              Creative Developer<br />
-              &amp; Web Designer
-            </p>
-          </div>
-
-          <nav aria-label="Footer navigation" data-reveal="fade-up" data-delay="0.15">
-            <h2 class="footer-col__heading">EXPLORE</h2>
-            <ul class="footer-col__list">
-              <li><a href="#top" class="footer-col__link">Home</a></li>
-              <li><a href="#work" class="footer-col__link">Work</a></li>
-              <li><a href="#services" class="footer-col__link">Services</a></li>
-              <li><a href="#about" class="footer-col__link">About</a></li>
-              <li><a href="#contact" class="footer-col__link">Contact</a></li>
-            </ul>
-          </nav>
-
-          <div data-reveal="fade-up" data-delay="0.25">
-            <h2 class="footer-col__heading">CONNECT</h2>
-            <ul class="footer-col__list">
-              <li>
-                <a
-                  href="mailto:lkssoltech@gmail.com?subject=New%20Website%20Project%20Inquiry"
-                  class="footer-col__link"
-                >
-                  Email
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/5511961608885?text=Hi%20Andre%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="footer-col__link"
-                >
-                  WhatsApp <span class="footer-col__arrow" aria-hidden="true">&#8599;</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-utility-col" data-reveal="fade-up" data-delay="0.3">
-            <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-
-            <p class="location-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <circle cx="12" cy="12" r="9.5" />
-                <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
-                <path d="M2.5 12h19M4.2 7.5h15.6M4.2 16.5h15.6" />
-              </svg>
-              <span>BRAZIL &middot; WORLDWIDE</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="footer-bottom" data-reveal="fade-in" data-delay="0.2">
-          <p>&copy; 2026 ANDRE LUCAS. ALL RIGHTS RESERVED.</p>
-          <p>DESIGNED &amp; DEVELOPED WITH PURPOSE.</p>
+    <!-- Footer -->
+    <footer class="site-footer" id="footer">
+      <div class="container footer-inner">
+        <p>&copy; 2026 André Lukas &middot; LKS Soluções Tecnológicas</p>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/andrelkstech" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+          <a href="https://github.com/LkSolucoesTec" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.aiwebstudio.com.br/" target="_blank" rel="noopener noreferrer" class="footer-link">AIWebStudio</a>
         </div>
       </div>
     </footer>
 
-    <a href="#top" class="floating-top-btn" id="floating-top-btn" aria-label="Back to top">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
-
-    <!-- ================================================================
-         TRUTHFUL CONCEPT CASE STUDY MODAL — NOVA DIGITAL STUDIO
-         ================================================================ -->
-    <div
-      class="modal-backdrop"
-      id="nova-modal"
-      aria-hidden="true"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="nova-modal-title"
-    >
-      <div class="modal-dialog">
+    <!-- Modal Sheet — NOVA® R&D Concept -->
+    <div class="modal-backdrop" id="nova-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="nova-modal-title">
+      <div class="modal-sheet">
         <div class="modal-header">
           <div>
-            <p class="nova-classification modal-kicker">
-              INDEPENDENT CONCEPT PROJECT
-            </p>
-            <h2 class="display-heading display-heading--section" id="nova-modal-title">
-              NOVA&reg; <span class="text-lime">DIGITAL STUDIO</span>
-            </h2>
+            <p class="work-card__meta">R&amp;D Concept (Non-Client)</p>
+            <h2 class="work-card__title" id="nova-modal-title">NOVA&reg; Digital Studio</h2>
           </div>
-
-          <button
-            type="button"
-            class="modal-close"
-            id="nova-modal-close"
-            aria-label="Close NOVA concept case study"
-          >
+          <button type="button" class="modal-close" id="nova-modal-close" aria-label="Close NOVA design notes">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
             </svg>
           </button>
         </div>
 
-        <img
-          src="./assets/images/nova-studio-preview.webp"
-          alt="Full preview of NOVA Digital Studio concept homepage"
-          width="590"
-          height="320"
-          loading="lazy"
-          class="nova-showcase-img modal-preview-img"
-        />
+        <div class="modal-media">
+          <img src="./assets/images/nova-studio-preview.webp" alt="NOVA Digital Studio R&D preview" width="590" height="320" loading="lazy" />
+        </div>
 
-        <p class="hero-description modal-lead">
-          NOVA&reg; is a self-initiated visual direction and front-end engineering study. It explores
-          high-contrast editorial typography, technical grid overlays, and reflective 3D sculptural
-          framing tailored for modern digital brands.
+        <p class="work-card__desc">
+          NOVA&reg; is an independent R&amp;D study exploring high-contrast editorial typography,
+          liquid glass framing, and restrained interactive choreography.
         </p>
 
-        <div class="modal-grid">
-          <div class="modal-spec">
-            <p class="modal-spec__label">PROJECT TYPE</p>
-            <p class="modal-spec__value">Self-initiated digital studio concept (non-client work).</p>
+        <div class="modal-specs">
+          <div>
+            <p class="work-card__meta">Type</p>
+            <p style="font-size: 0.9rem;">R&amp;D Concept (Non-Client)</p>
           </div>
-          <div class="modal-spec">
-            <p class="modal-spec__label">DISCIPLINES</p>
-            <p class="modal-spec__value">Creative Direction, UI Architecture, Responsive Front-End.</p>
+          <div>
+            <p class="work-card__meta">Focus</p>
+            <p style="font-size: 0.9rem;">Art Direction &amp; Motion</p>
           </div>
-          <div class="modal-spec">
-            <p class="modal-spec__label">VISUAL SYSTEM</p>
-            <p class="modal-spec__value">Obsidian #080808, Electric Lime #C7FF00, Condensed Display.</p>
+          <div>
+            <p class="work-card__meta">Stack</p>
+            <p style="font-size: 0.9rem;">HTML5, CSS3, ES Modules</p>
           </div>
         </div>
 
-        <div class="contact-cta-row">
-          <a href="#contact" class="btn btn--lime" data-modal-cta>
-            DISCUSS A SIMILAR PROJECT <span class="btn__arrow" aria-hidden="true">&#8599;</span>
-          </a>
+        <div>
+          <a href="#contact" class="btn btn--light" data-modal-cta>Start a similar project</a>
         </div>
       </div>
     </div>

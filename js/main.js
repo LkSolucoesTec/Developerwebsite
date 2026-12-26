@@ -1,19 +1,25 @@
 /* ==========================================================================
-   Main Entry Point — Andre Lucas Portfolio
+   Main Entry Point — André Lukas Portfolio (Apple HIG Web System)
    ========================================================================== */
 
-import { initNavigation } from './navigation.js';
-import { initHeroCloudShader } from './hero-cloud-shader.js';
-import { initHeroShader } from './hero-shader.js';
-import { initHeroTypographyReveal, initScrollReveals } from './scroll-reveal.js';
-import { initCaseStudyModal, initHeroSlideDots } from './interactions.js';
+import { initNav } from './nav.js';
+import { initMotion, revealElementSubtree } from './motion.js';
+import { initCasesModal } from './cases-modal.js';
+
+function runSafely(name, fn) {
+  try {
+    fn();
+  } catch (error) {
+    console.warn(`[portfolio:${name}]`, error);
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNavigation();
-  initHeroCloudShader();
-  initHeroShader();
-  initHeroTypographyReveal();
-  initScrollReveals();
-  initCaseStudyModal();
-  initHeroSlideDots();
+  runSafely('nav', () =>
+    initNav({
+      onAnchorJump: (targetEl) => revealElementSubtree(targetEl),
+    })
+  );
+  runSafely('cases-modal', initCasesModal);
+  runSafely('motion', initMotion);
 });

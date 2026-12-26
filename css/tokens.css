@@ -1,90 +1,72 @@
 /* ==========================================================================
-   Design Tokens — Andre Lucas Portfolio
+   Design Tokens — Ice-Blue Glass & Deep Teal-Slate Editorial System
+   André Lukas · LKS Soluções Tecnológicas
    ========================================================================== */
 
 :root {
-  /* Hero Shader Palette Tokens */
-  --bg: #050008;
-  --lime: #ccff00;
-  --pink: #ff2bb1;
-  --white: #f4f1ea;
-  --violet: #7a1fff;
-  --purple-deep: #2a0a5e;
-  --blue: #2f6bff;
-  --magenta: #e040ff;
+  /* Light Ice Surfaces */
+  --ice-50: #f4f8fc;
+  --ice-100: #eaf3fb;
+  --ice-200: #dceaf7;
+  --ice-300: #b8d4ee;
 
-  /* Core Portfolio Palette */
-  --color-bg-black: #080808;
-  --color-surface-dark: #0e0e0e;
-  --color-surface-elevated: #141414;
-  --color-lime: #c7ff00;
-  --color-lime-hover: #d8ff4d;
-  --color-pink: #f04cb9;
-  --color-violet: #8225e8;
-  --color-cyan: #29d8ff;
-  --color-ivory: #f2f0e8;
-  --color-white: #ffffff;
-  --color-muted: #b9b9b9;
-  --color-ink-dark: #080808;
-  --color-ink-muted-light: #444440;
+  /* Deep Teal-Slate & Obsidian Surfaces */
+  --slate-950: #0a0d14;
+  --teal-950: #0b2533;
+  --teal-900: #0f3245;
+  --accent-blue: #3b82f6;
+  --accent-ice: #60a5fa;
 
-  /* Borders & Hairlines */
-  --border-dark: rgba(255, 255, 255, 0.14);
-  --border-dark-strong: rgba(255, 255, 255, 0.34);
-  --border-light: rgba(8, 8, 8, 0.14);
-  --border-lime-subtle: rgba(199, 255, 0, 0.35);
+  /* Inks (WCAG AA >= 4.5:1 verified on ice-blue/off-white & dark surfaces) */
+  --ink-dark: #0a0d14;
+  --ink-dark-secondary: #153243;
+  --ink-dark-muted: #2c4b5e;
+
+  --ink-light: #f4f8fc;
+  --ink-light-secondary: rgba(244, 248, 252, 0.86);
+  --ink-light-muted: rgba(244, 248, 252, 0.72);
+
+  /* Hairlines */
+  --border-light: rgba(11, 37, 51, 0.12);
+  --border-light-strong: rgba(11, 37, 51, 0.24);
+  --border-dark: rgba(244, 248, 252, 0.11);
+  --border-dark-strong: rgba(244, 248, 252, 0.24);
 
   /* Typography */
-  --font-hero: 'Bricolage Grotesque', 'Familjen Grotesk', 'Archivo Black', Helvetica, Arial, sans-serif;
-  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid Type Scale */
-  --text-hero: clamp(2.55rem, 6.8vw, 6.5rem);
-  --text-section: clamp(2.35rem, 4.4vw, 4.35rem);
-  --text-footer-brand: clamp(3.5rem, 6.8vw, 6.75rem);
-  --text-card-title: clamp(1.4rem, 1.8vw, 1.75rem);
-  --text-nova-title: clamp(2.6rem, 4vw, 3.85rem);
-  --text-body-lg: clamp(1rem, 1.15vw, 1.1875rem);
-  --text-body: clamp(0.9375rem, 1vw, 1rem);
-  --text-label: 0.75rem;
+  --text-hero: clamp(2.1rem, 4.15vw, 3.85rem);
+  --text-section: clamp(1.9rem, 3.4vw, 3rem);
+  --text-card-title: clamp(1.3rem, 1.8vw, 1.65rem);
+  --text-body-lg: clamp(1rem, 1.2vw, 1.15rem);
+  --text-body: 1rem;
+  --text-caption: 0.8125rem;
   --text-micro: 0.6875rem;
 
-  /* Spacing & Layout */
-  --container-max: 1360px;
-  --container-pad: clamp(1.25rem, 4vw, 4rem);
-  --section-pad-y: clamp(4.5rem, 8.5vw, 8.5rem);
-  --header-height: 78px;
+  /* Layout & 8pt Rhythm */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 76px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
 
-  /* Radii */
+  /* Radii & Targets */
+  --radius-card: 20px;
+  --radius-sheet: 24px;
+  --radius-media: 12px;
   --radius-pill: 9999px;
-  --radius-card: 18px;
-  --radius-showcase: 22px;
-  --radius-portrait: 24px;
+  --tap-min: 44px;
 
-  /* Glassmorphism Navigation Surface */
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-bg-hover: rgba(255, 255, 255, 0.065);
-  --glass-bg-scrolled: rgba(8, 8, 8, 0.74);
-
-  /* Unified Motion Design System */
-  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --duration-fast: 220ms;
-  --duration-base: 320ms;
-  --duration-medium: 450ms;
-  --duration-slow: 750ms;
-  --duration-reveal: 750ms;
-  --duration-hero: 1100ms;
-
-  /* Z-index Scale */
-  --z-base: 1;
-  --z-decor: 2;
-  --z-content: 5;
-  --z-header: 50;
-  --z-drawer: 80;
-  --z-modal: 100;
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
 }

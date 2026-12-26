@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Concept Case Study Modal & Hero Slide Indicators
+   Accessible Case Study Modal — Selected Work & NOVA® R&D Notes
    ========================================================================== */
 
-export function initCaseStudyModal() {
-  const openTriggers = document.querySelectorAll('[data-open-nova-modal]');
+export function initCasesModal() {
+  const openTriggers = Array.from(document.querySelectorAll('[data-open-nova-modal]'));
   const modal = document.getElementById('nova-modal');
   const closeBtn = document.getElementById('nova-modal-close');
   const ctaLink = modal ? modal.querySelector('[data-modal-cta]') : null;
@@ -58,6 +58,7 @@ export function initCaseStudyModal() {
     if (!modal.classList.contains('is-open')) return;
 
     if (event.key === 'Escape') {
+      event.preventDefault();
       closeModal();
       return;
     }
@@ -76,21 +77,5 @@ export function initCaseStudyModal() {
         first.focus();
       }
     }
-  });
-}
-
-export function initHeroSlideDots() {
-  const dots = document.querySelectorAll('.hero-hud-dot');
-  if (dots.length === 0) return;
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      dots.forEach((item) => {
-        item.classList.remove('is-active');
-        item.setAttribute('aria-pressed', 'false');
-      });
-      dot.classList.add('is-active');
-      dot.setAttribute('aria-pressed', 'true');
-    });
   });
 }
